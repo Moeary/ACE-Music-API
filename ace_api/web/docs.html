@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="same-origin"><meta name="color-scheme" content="dark">
+<title>本地 API · ACE Music</title>
+<link rel="stylesheet" href="/_ace/app.css"><script defer src="/_ace/console.js"></script>
+</head>
+<body>
+<header><nav>
+ <a class="brand" target="_blank" rel="noopener" href="https://acemusic.ai">ACE Music</a>
+ <span class="tag">V1 FLASH</span>
+ <span class="stretch"></span>
+ <a href="/">创作工作台</a>
+ <a href="/openapi.json" class="optional" target="_blank">OpenAPI ↗</a>
+ <form action="/logout" method="post"><button class="plain" type="submit">退出</button></form>
+</nav></header>
+<main class="shell">
+ <section class="heading">
+  <div><h1>本地 API</h1><p class="muted">使用同一个生成队列和曲库。<a href="/">返回工作台</a>可以继续编辑和下载。</p></div>
+  <div id="state" class="pill" role="status">连接中</div>
+ </section>
+ <dl class="ribbon">
+   <div><dt>设备</dt><dd id="device">—</dd></div>
+   <div><dt>加速方式</dt><dd id="mode">—</dd></div>
+   <div><dt>权重精度</dt><dd id="precision">—</dd></div>
+   <div><dt>音频格式</dt><dd>48 kHz · 双声道</dd></div>
+   <div><dt>正在排队</dt><dd id="queue">—</dd></div>
+ </dl>
+ <section class="pair">
+  <form class="card" id="request">
+   <div class="row"><h2>试生成一段音乐</h2><span class="tag route">POST /v1/generate</span></div>
+   <label for="caption">音乐描述</label>
+   <textarea id="caption" rows="4" maxlength="4096" required>Instrumental. A mellow acoustic jazz trio, warm piano chords, a walking upright bass, brushed drums, 96 BPM, intimate and clear studio sound.</textarea>
+   <div class="fields">
+    <label>时长（秒）<input id="seconds" type="number" min="0.08" max="600" step="0.01" value="8" required></label>
+    <label>随机种子<input id="seed" type="number" min="-1" max="2147483647" step="1" value="42" required></label>
+   </div>
+   <details><summary>歌词和乐谱</summary>
+    <label for="lyrics">歌词 <small>留空生成器乐</small></label>
+    <textarea id="lyrics" rows="5" maxlength="24000" placeholder="[Verse]"></textarea>
+    <label class="check"><input id="abc" type="checkbox"> 先生成 ABC 乐谱</label>
+   </details>
+   <button id="run" class="primary" type="submit" disabled>生成音乐</button>
+  </form>
+  <section class="card playback">
+   <div class="row"><h2>调用示例</h2><button id="copy" type="button" class="plain">复制命令</button></div>
+   <p class="fine">命令从环境变量 <code>ACE_API_TOKEN</code> 读取密钥。</p>
+   <pre id="curl" tabindex="0"></pre>
+   <div class="job">
+    <div class="row"><h3 id="stage" role="status">等待提交</h3><span id="elapsed"></span></div>
+    <p id="message" class="fine">提交后可以在这里跟踪进度并试听。</p>
+    <p id="detail" class="error" role="alert" hidden></p>
+    <audio id="player" preload="none" controls hidden></audio>
+    <div class="row actions">
+     <button type="button" id="pause" hidden>暂停</button>
+     <button type="button" id="cancel" hidden>停止</button>
+     <a id="job" target="_blank" hidden>任务记录 ↗</a>
+     <a id="score" download hidden>下载 ABC ↓</a>
+     <a id="download" download hidden>下载 FLAC ↓</a>
+    </div>
+   </div>
+  </section>
+ </section>
+ <section class="card reference">
+  <div class="row"><h2>接口速查</h2><a target="_blank" href="/openapi.json">完整参数与响应 ↗</a></div>
+  <p class="fine">除 <code>/health</code> 外，程序调用需发送 <code>Authorization: Bearer $ACE_API_TOKEN</code>。将下方 <code>{id}</code> 替换为生成时返回的任务 ID。</p>
+  <dl class="routes">
+   <div><dt>GET /health</dt><dd>检查服务，<code>ready</code> 为真时可以生成。</dd></div>
+   <div><dt>GET /v1/info</dt><dd>查看模型版本、采样默认值和设备。</dd></div>
+   <div><dt>POST /v1/generate</dt><dd>提交 JSON，必填 <code>caption</code>。返回 202 和任务 ID。</dd></div>
+   <div><dt>GET /v1/jobs</dt><dd>分页检索曲库。用 <code>q</code> 搜索，<code>offset</code> 翻页。</dd></div>
+   <div><dt>GET /v1/jobs/{id}</dt><dd>获取状态和实际使用的参数。</dd></div>
+   <div><dt>GET /v1/jobs/{id}/events</dt><dd>用 <code>since</code> 增量轮询，或加 <code>stream=true</code> 订阅 SSE。</dd></div>
+   <div><dt>GET /v1/jobs/{id}/result</dt><dd>默认 FLAC，可选 <code>format=wav</code> 或 <code>format=mp3</code>。</dd></div>
+   <div><dt>GET /v1/jobs/{id}/score</dt><dd>下载 ABC 乐谱。请求时开启 <code>abc</code>。</dd></div>
+   <div><dt>POST /v1/jobs/{id}/{action}</dt><dd>支持 <code>pause</code>、<code>resume</code>、<code>stop</code>、<code>cancel</code>。停止后保留已有音频。</dd></div>
+   <div><dt>POST /v1/jobs/{id}/retake</dt><dd>用 <code>seconds</code> 或 <code>abc_prefix</code> 指定保留的开头，另建任务续写。</dd></div>
+  </dl>
+ </section>
+ <footer>仅供个人本地部署。<a href="/license" target="_blank">模型许可及使用政策</a> · <a href="https://github.com/Moeary/ACE-Music-API" target="_blank" rel="noopener">GitHub</a> · <a href="https://huggingface.co/Moear/ACE-Music-V1-Flash-Ascend" target="_blank" rel="noopener">模型文件</a></footer>
+</main>
+</body></html>

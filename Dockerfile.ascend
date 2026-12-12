@@ -1,0 +1,39 @@
+# syntax=docker/dockerfile:1
+FROM ubuntu:24.04 AS build
+WORKDIR /opt/ace
+RUN test "$(uname -m)" = "aarch64" && apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates curl python3 git g++ make pkg-config
+COPY scripts/ ./scripts/
+COPY pixi.toml pixi.lock ./
+RUN bash scripts/install-pixi.sh && .tools/pixi install --locked --all
+COPY ace_api/ ./ace_api/
+RUN CARGO_BUILD_JOBS=4 python3 -m ace_api.prepare && python3 scripts/notices.py
+
+FROM ubuntu:24.04
+LABEL org.opencontainers.image.source="https://github.com/Moeary/ACE-Music-API" \
+      org.opencontainers.image.description="Private local WebUI and FastAPI for ACE Music https://acemusic.ai · ARM64 Ascend · bring CANN, driver and weights" \
+      org.opencontainers.image.licenses="Apache-2.0"
+WORKDIR /opt/ace
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates libgomp1 libstdc++6 libnuma1 libaio1t64 libyaml-0-2 libglib2.0-0t64 util-linux \
+    && groupadd -g 10001 ace && useradd -u 10001 -g 10001 -m ace \
+    && install -d -m 0700 -o 10001 -g 10001 /data
+COPY --from=build /opt/ace/.tools/pixi /usr/local/bin/pixi
+COPY --from=build /opt/ace/.pixi/envs/default ./.pixi/envs/default
+COPY --from=build /opt/ace/.runtime ./.runtime
+COPY --from=build /opt/ace/.notices ./licenses/
+COPY third_party/ ./third_party/
+COPY LICENSE LICENSE-MODEL NOTICE THIRD_PARTY.md pixi.toml pixi.lock ./
+COPY scripts/entrypoint.sh ./scripts/
+COPY ace_api/ ./ace_api/
+ENV PATH="/opt/ace/.pixi/envs/default/bin:$PATH" \
+    PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 \
+    HF_HUB_DISABLE_TELEMETRY=1 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 \
+    USER=ace LOGNAME=ace HOME=/tmp HF_HOME=/tmp/hf ACE_WEIGHTS=/weights ACE_DATA=/data \
+    ACE_BACKEND=ascend ASCEND_PROCESS_LOG_PATH=/tmp/ascend ASCEND_WORK_PATH=/tmp
+USER 10001:10001
+RUN pixi --version && .runtime/bin/acemusic --version && python -m ace_api --version \
+    && python -c "import torch, ace_api.gateway, importlib.util; assert importlib.util.find_spec('torch_npu')"
+EXPOSE 23765
+ENTRYPOINT ["bash", "scripts/entrypoint.sh"]
+CMD ["serve"]

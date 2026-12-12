@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin"><meta name="color-scheme" content="dark">
+<title>连接工作台 · ACE Music</title>
+<link rel="stylesheet" href="/_ace/app.css">
+</head>
+<body class="signin">
+<main class="gate">
+  <a class="brand" href="https://acemusic.ai" target="_blank" rel="noopener">ACE Music</a>
+  <p class="eyebrow">V1 FLASH <span> / </span> LOCAL</p>
+  <h1>连接音乐工作台</h1>
+  <p class="muted">输入本机服务密钥，打开创作页面和曲库。</p>
+  <form method="post" action="/login">
+    <label for="token">服务密钥 <small>API token</small></label>
+    <input type="password" id="token" name="token" placeholder="粘贴 api.token 中的内容" autocomplete="current-password" required maxlength="256">
+    <p class="error" role="alert" {{failed}}>密钥不匹配，请检查所连接的服务。</p>
+    <button class="primary" type="submit">打开工作台 <span aria-hidden="true">→</span></button>
+  </form>
+  <p class="fine">仅供个人本地使用。使用前请阅读并接受<a href="/license" target="_blank">模型许可与使用政策</a>。</p>
+</main>
+</body></html>

@@ -1,0 +1,59 @@
+[workspace]
+name = "ace-music-api"
+version = "0.1.0"
+channels = ["conda-forge"]
+platforms = [
+  { name = "cuda-x64", platform = "linux-64", glibc = "2.34" },
+  { name = "ascend-aarch64", platform = "linux-aarch64", glibc = "2.34" },
+]
+
+[dependencies]
+python = "3.12.*"
+
+[pypi-dependencies]
+fastapi = "==0.168.0"
+uvicorn = "==0.56.0"
+anyio = ">=4,<5"
+httpx = ">=0.28,<1"
+numpy = "==2.4.6"
+scipy = "==1.18.1"
+pyyaml = "==6.0.4"
+soundfile = "==0.14.0"
+tinytag = "==2.3.2"
+loguru = "==0.8.0"
+transformers = "==5.20.2"
+safetensors = "==0.8.0"
+py3langid = "==0.3.0"
+huggingface-hub = ">=1.6,<3"
+psutil = ">=6"
+einops = ">=0.8.0"
+packaging = ">=23"
+
+[target.linux-64.pypi-dependencies]
+torch = { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=d252cf975fb18c94a85336323ad425f473df56dab35a44b00399bd70c7a3b997" }
+
+[target.linux-aarch64.pypi-dependencies]
+torch = { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.12.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl#sha256=ce2ddb880b0813fcc91a737f08fdd973a8115a74c64ccb34e9c09a7964b4d448" }
+torch-npu = "==2.12.0.post3"
+decorator = ">=5"
+attrs = ">=23"
+
+[feature.build.dependencies]
+rust = ">=1.91,<1.97"
+
+[environments]
+build = { features = ["build"], no-default-feature = true }
+
+[activation.env]
+TORCH_DEVICE_BACKEND_AUTOLOAD = "0"
+PYTHONDONTWRITEBYTECODE = "1"
+OMP_NUM_THREADS = "4"
+OPENBLAS_NUM_THREADS = "1"
+TOKENIZERS_PARALLELISM = "false"
+
+[tasks]
+prepare = "python -m ace_api.prepare"
+weights = "python -m ace_api.weights"
+serve = "python -m ace_api"
+test = "python -B -m unittest discover -v -s tests"
+smoke = "python -m ace_api.smoke"

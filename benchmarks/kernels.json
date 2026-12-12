@@ -1,0 +1,860 @@
+{
+  "standard": {
+    "file_sha256": "e712cb551d220659b76988e31197c234762ec138c034cd519389e06536ee4d63",
+    "stream": "47",
+    "rows": 4845,
+    "envelope_ms": 353.048986,
+    "busy_union_ms": 344.818456,
+    "gap_ms": 8.23053,
+    "gap_count": 4844,
+    "max_gap_ms": 0.468631,
+    "duration_sum_ms": 344.818456,
+    "wait_sum_ms": 8.360649,
+    "duration_plus_wait_ms": 353.179105,
+    "core_ms": {
+      "AI_CPU": 300.134604,
+      "AI_VECTOR_CORE": 30.968094,
+      "AI_CORE": 10.538725,
+      "MIX_AIV": 2.747323,
+      "MIX_AIC": 0.42971
+    },
+    "by_op": {
+      "MatrixTriangularSolve": {
+        "ms": 299.149364,
+        "count": 36
+      },
+      "MatMulV2": {
+        "ms": 7.737669,
+        "count": 202
+      },
+      "Mul": {
+        "ms": 5.643953,
+        "count": 614
+      },
+      "TransData": {
+        "ms": 4.152121,
+        "count": 88
+      },
+      "Transpose": {
+        "ms": 4.057706,
+        "count": 269
+      },
+      "Slice": {
+        "ms": 2.364217,
+        "count": 613
+      },
+      "BatchMatMulV2": {
+        "ms": 2.272769,
+        "count": 396
+      },
+      "Add": {
+        "ms": 2.208534,
+        "count": 510
+      },
+      "Cast": {
+        "ms": 1.805435,
+        "count": 408
+      },
+      "MemSet": {
+        "ms": 1.489616,
+        "count": 206
+      },
+      "Index": {
+        "ms": 1.315658,
+        "count": 39
+      },
+      "ViewCopy": {
+        "ms": 1.188435,
+        "count": 94
+      },
+      "ReduceMean": {
+        "ms": 1.181498,
+        "count": 81
+      },
+      "Sub": {
+        "ms": 1.164097,
+        "count": 173
+      },
+      "Pows": {
+        "ms": 1.085571,
+        "count": 81
+      },
+      "PadV3": {
+        "ms": 0.904716,
+        "count": 90
+      },
+      "Swish": {
+        "ms": 0.653167,
+        "count": 65
+      },
+      "Cumsum": {
+        "ms": 0.643004,
+        "count": 23
+      },
+      "TensorMove": {
+        "ms": 0.617611,
+        "count": 90
+      },
+      "Conv2D": {
+        "ms": 0.528287,
+        "count": 22
+      },
+      "FlashAttentionScore": {
+        "ms": 0.42971,
+        "count": 12
+      },
+      "MaskedFill": {
+        "ms": 0.42149,
+        "count": 20
+      },
+      "ReduceSum": {
+        "ms": 0.418575,
+        "count": 38
+      },
+      "AsStrided": {
+        "ms": 0.395451,
+        "count": 52
+      },
+      "IndexCheck": {
+        "ms": 0.341331,
+        "count": 42
+      },
+      "StridedSlice": {
+        "ms": 0.315652,
+        "count": 38
+      },
+      "ZerosLike": {
+        "ms": 0.288536,
+        "count": 38
+      },
+      "Eye": {
+        "ms": 0.276218,
+        "count": 36
+      },
+      "ConcatD": {
+        "ms": 0.270017,
+        "count": 43
+      },
+      "Exp": {
+        "ms": 0.252152,
+        "count": 108
+      },
+      "NonZero": {
+        "ms": 0.242534,
+        "count": 18
+      },
+      "Rsqrt": {
+        "ms": 0.189577,
+        "count": 117
+      },
+      "IndexPut": {
+        "ms": 0.163137,
+        "count": 1
+      },
+      "Triu": {
+        "ms": 0.11562,
+        "count": 18
+      },
+      "Neg": {
+        "ms": 0.113297,
+        "count": 34
+      },
+      "OnesLike": {
+        "ms": 0.096257,
+        "count": 54
+      },
+      "Sigmoid": {
+        "ms": 0.085718,
+        "count": 24
+      },
+      "SoftplusV2": {
+        "ms": 0.051519,
+        "count": 18
+      },
+      "IndexPutV2": {
+        "ms": 0.03676,
+        "count": 2
+      },
+      "Range": {
+        "ms": 0.031599,
+        "count": 4
+      },
+      "GatherV2": {
+        "ms": 0.026039,
+        "count": 3
+      },
+      "ReverseV2": {
+        "ms": 0.01668,
+        "count": 1
+      },
+      "GreaterEqual": {
+        "ms": 0.01298,
+        "count": 5
+      },
+      "Less": {
+        "ms": 0.01042,
+        "count": 4
+      },
+      "BroadcastTo": {
+        "ms": 0.00922,
+        "count": 2
+      },
+      "Cos": {
+        "ms": 0.00776,
+        "count": 2
+      },
+      "Sin": {
+        "ms": 0.00764,
+        "count": 2
+      },
+      "FloorDiv": {
+        "ms": 0.00596,
+        "count": 1
+      },
+      "FloorMod": {
+        "ms": 0.00574,
+        "count": 1
+      },
+      "ClipByValueV2": {
+        "ms": 0.00532,
+        "count": 1
+      },
+      "LogicalAnd": {
+        "ms": 0.00476,
+        "count": 3
+      },
+      "SelectV2": {
+        "ms": 0.0033,
+        "count": 1
+      },
+      "Equal": {
+        "ms": 0.00252,
+        "count": 1
+      },
+      "Fill": {
+        "ms": 0.001539,
+        "count": 1
+      }
+    },
+    "layers": [
+      {
+        "index": 0,
+        "kind": "linear",
+        "read": 0,
+        "solve": 2,
+        "kernels": 406,
+        "sum_ms": 20.66525
+      },
+      {
+        "index": 1,
+        "kind": "linear",
+        "read": 0,
+        "solve": 2,
+        "kernels": 220,
+        "sum_ms": 18.607307
+      },
+      {
+        "index": 2,
+        "kind": "linear",
+        "read": 0,
+        "solve": 2,
+        "kernels": 220,
+        "sum_ms": 18.706606
+      },
+      {
+        "index": 3,
+        "kind": "full",
+        "read": 0,
+        "solve": 0,
+        "kernels": 82,
+        "sum_ms": 0.850703
+      },
+      {
+        "index": 4,
+        "kind": "linear",
+        "read": 0,
+        "solve": 2,
+        "kernels": 218,
+        "sum_ms": 18.508591
+      },
+      {
+        "index": 5,
+        "kind": "linear",
+        "read": 0,
+        "solve": 2,
+        "kernels": 220,
+        "sum_ms": 18.680787
+      },
+      {
+        "index": 6,
+        "kind": "linear",
+        "read": 0,
+        "solve": 2,
+        "kernels": 220,
+        "sum_ms": 18.567068
+      },
+      {
+        "index": 7,
+        "kind": "full",
+        "read": 0,
+        "solve": 0,
+        "kernels": 82,
+        "sum_ms": 0.839464
+      },
+      {
+        "index": 8,
+        "kind": "linear",
+        "read": 0,
+        "solve": 2,
+        "kernels": 218,
+        "sum_ms": 18.569149
+      },
+      {
+        "index": 9,
+        "kind": "linear",
+        "read": 0,
+        "solve": 2,
+        "kernels": 220,
+        "sum_ms": 18.597248
+      },
+      {
+        "index": 10,
+        "kind": "linear",
+        "read": 0,
+        "solve": 2,
+        "kernels": 220,
+        "sum_ms": 18.699466
+      },
+      {
+        "index": 11,
+        "kind": "full",
+        "read": 0,
+        "solve": 0,
+        "kernels": 82,
+        "sum_ms": 0.843464
+      },
+      {
+        "index": 12,
+        "kind": "linear",
+        "read": 0,
+        "solve": 2,
+        "kernels": 218,
+        "sum_ms": 18.56235
+      },
+      {
+        "index": 13,
+        "kind": "linear",
+        "read": 0,
+        "solve": 2,
+        "kernels": 220,
+        "sum_ms": 18.641588
+      },
+      {
+        "index": 14,
+        "kind": "linear",
+        "read": 0,
+        "solve": 2,
+        "kernels": 220,
+        "sum_ms": 18.572149
+      },
+      {
+        "index": 15,
+        "kind": "full",
+        "read": 0,
+        "solve": 0,
+        "kernels": 82,
+        "sum_ms": 0.844563
+      },
+      {
+        "index": 16,
+        "kind": "linear",
+        "read": 0,
+        "solve": 2,
+        "kernels": 218,
+        "sum_ms": 18.543449
+      },
+      {
+        "index": 17,
+        "kind": "linear",
+        "read": 0,
+        "solve": 2,
+        "kernels": 220,
+        "sum_ms": 18.656547
+      },
+      {
+        "index": 18,
+        "kind": "linear",
+        "read": 1,
+        "solve": 2,
+        "kernels": 241,
+        "sum_ms": 18.95754
+      },
+      {
+        "index": 19,
+        "kind": "full",
+        "read": 1,
+        "solve": 0,
+        "kernels": 127,
+        "sum_ms": 1.226697
+      },
+      {
+        "index": 20,
+        "kind": "linear",
+        "read": 1,
+        "solve": 2,
+        "kernels": 239,
+        "sum_ms": 18.918042
+      },
+      {
+        "index": 21,
+        "kind": "linear",
+        "read": 1,
+        "solve": 2,
+        "kernels": 245,
+        "sum_ms": 19.238756
+      },
+      {
+        "index": 22,
+        "kind": "linear",
+        "read": 1,
+        "solve": 2,
+        "kernels": 239,
+        "sum_ms": 18.934703
+      },
+      {
+        "index": 23,
+        "kind": "full",
+        "read": 1,
+        "solve": 0,
+        "kernels": 127,
+        "sum_ms": 1.243575
+      }
+    ],
+    "post_ms": 0.343394
+  },
+  "fast": {
+    "file_sha256": "cefaebdd267fae8c4e234671fae1fc778bc449accb4914a23098d1b2245451e1",
+    "stream": "47",
+    "rows": 4845,
+    "envelope_ms": 102.854405,
+    "busy_union_ms": 45.105324,
+    "gap_ms": 57.749081,
+    "gap_count": 4844,
+    "max_gap_ms": 0.232875,
+    "duration_sum_ms": 45.105324,
+    "wait_sum_ms": 57.792612,
+    "duration_plus_wait_ms": 102.897936,
+    "core_ms": {
+      "AI_VECTOR_CORE": 29.154702,
+      "AI_CORE": 11.998497,
+      "MIX_AIV": 2.631794,
+      "AI_CPU": 0.879521,
+      "MIX_AIC": 0.44081
+    },
+    "by_op": {
+      "MatMulV2": {
+        "ms": 7.841372,
+        "count": 202
+      },
+      "Mul": {
+        "ms": 5.750581,
+        "count": 686
+      },
+      "TransData": {
+        "ms": 4.113178,
+        "count": 88
+      },
+      "Transpose": {
+        "ms": 3.998041,
+        "count": 269
+      },
+      "BatchMatMulV2": {
+        "ms": 3.632935,
+        "count": 594
+      },
+      "Slice": {
+        "ms": 2.253771,
+        "count": 613
+      },
+      "Cast": {
+        "ms": 1.777324,
+        "count": 408
+      },
+      "Add": {
+        "ms": 1.679182,
+        "count": 474
+      },
+      "Sub": {
+        "ms": 1.666026,
+        "count": 245
+      },
+      "Index": {
+        "ms": 1.358433,
+        "count": 39
+      },
+      "MemSet": {
+        "ms": 1.172956,
+        "count": 170
+      },
+      "ReduceMean": {
+        "ms": 1.094161,
+        "count": 81
+      },
+      "Pows": {
+        "ms": 0.967963,
+        "count": 81
+      },
+      "PadV3": {
+        "ms": 0.900421,
+        "count": 90
+      },
+      "ConcatD": {
+        "ms": 0.720645,
+        "count": 79
+      },
+      "Swish": {
+        "ms": 0.664622,
+        "count": 65
+      },
+      "Cumsum": {
+        "ms": 0.54379,
+        "count": 23
+      },
+      "Conv2D": {
+        "ms": 0.52419,
+        "count": 22
+      },
+      "MaskedFill": {
+        "ms": 0.457931,
+        "count": 20
+      },
+      "FlashAttentionScore": {
+        "ms": 0.44081,
+        "count": 12
+      },
+      "ViewCopy": {
+        "ms": 0.44027,
+        "count": 4
+      },
+      "AsStrided": {
+        "ms": 0.398232,
+        "count": 52
+      },
+      "ReduceSum": {
+        "ms": 0.397536,
+        "count": 38
+      },
+      "IndexCheck": {
+        "ms": 0.343155,
+        "count": 42
+      },
+      "StridedSlice": {
+        "ms": 0.310551,
+        "count": 38
+      },
+      "NonZero": {
+        "ms": 0.239676,
+        "count": 18
+      },
+      "Exp": {
+        "ms": 0.217595,
+        "count": 90
+      },
+      "Rsqrt": {
+        "ms": 0.192278,
+        "count": 117
+      },
+      "TensorMove": {
+        "ms": 0.147057,
+        "count": 18
+      },
+      "IndexPut": {
+        "ms": 0.145017,
+        "count": 1
+      },
+      "ZerosLike": {
+        "ms": 0.139676,
+        "count": 20
+      },
+      "Triu": {
+        "ms": 0.116056,
+        "count": 18
+      },
+      "Neg": {
+        "ms": 0.107438,
+        "count": 34
+      },
+      "Sigmoid": {
+        "ms": 0.088097,
+        "count": 24
+      },
+      "SoftplusV2": {
+        "ms": 0.05192,
+        "count": 18
+      },
+      "Range": {
+        "ms": 0.03314,
+        "count": 4
+      },
+      "IndexPutV2": {
+        "ms": 0.03178,
+        "count": 2
+      },
+      "OnesLike": {
+        "ms": 0.030739,
+        "count": 18
+      },
+      "GatherV2": {
+        "ms": 0.025579,
+        "count": 3
+      },
+      "ReverseV2": {
+        "ms": 0.01544,
+        "count": 1
+      },
+      "GreaterEqual": {
+        "ms": 0.0128,
+        "count": 5
+      },
+      "Less": {
+        "ms": 0.00974,
+        "count": 4
+      },
+      "BroadcastTo": {
+        "ms": 0.00878,
+        "count": 2
+      },
+      "Sin": {
+        "ms": 0.0078,
+        "count": 2
+      },
+      "Cos": {
+        "ms": 0.00772,
+        "count": 2
+      },
+      "FloorDiv": {
+        "ms": 0.00616,
+        "count": 1
+      },
+      "FloorMod": {
+        "ms": 0.00558,
+        "count": 1
+      },
+      "ClipByValueV2": {
+        "ms": 0.00528,
+        "count": 1
+      },
+      "LogicalAnd": {
+        "ms": 0.00458,
+        "count": 3
+      },
+      "SelectV2": {
+        "ms": 0.00322,
+        "count": 1
+      },
+      "Equal": {
+        "ms": 0.00258,
+        "count": 1
+      },
+      "Fill": {
+        "ms": 0.00152,
+        "count": 1
+      }
+    },
+    "layers": [
+      {
+        "index": 0,
+        "kind": "linear",
+        "read": 0,
+        "solve": 0,
+        "kernels": 406,
+        "sum_ms": 3.951464
+      },
+      {
+        "index": 1,
+        "kind": "linear",
+        "read": 0,
+        "solve": 0,
+        "kernels": 220,
+        "sum_ms": 1.992757
+      },
+      {
+        "index": 2,
+        "kind": "linear",
+        "read": 0,
+        "solve": 0,
+        "kernels": 220,
+        "sum_ms": 2.00022
+      },
+      {
+        "index": 3,
+        "kind": "full",
+        "read": 0,
+        "solve": 0,
+        "kernels": 82,
+        "sum_ms": 0.825079
+      },
+      {
+        "index": 4,
+        "kind": "linear",
+        "read": 0,
+        "solve": 0,
+        "kernels": 218,
+        "sum_ms": 1.905001
+      },
+      {
+        "index": 5,
+        "kind": "linear",
+        "read": 0,
+        "solve": 0,
+        "kernels": 220,
+        "sum_ms": 2.005941
+      },
+      {
+        "index": 6,
+        "kind": "linear",
+        "read": 0,
+        "solve": 0,
+        "kernels": 220,
+        "sum_ms": 2.002747
+      },
+      {
+        "index": 7,
+        "kind": "full",
+        "read": 0,
+        "solve": 0,
+        "kernels": 82,
+        "sum_ms": 0.828481
+      },
+      {
+        "index": 8,
+        "kind": "linear",
+        "read": 0,
+        "solve": 0,
+        "kernels": 218,
+        "sum_ms": 1.908862
+      },
+      {
+        "index": 9,
+        "kind": "linear",
+        "read": 0,
+        "solve": 0,
+        "kernels": 220,
+        "sum_ms": 2.003981
+      },
+      {
+        "index": 10,
+        "kind": "linear",
+        "read": 0,
+        "solve": 0,
+        "kernels": 220,
+        "sum_ms": 2.000601
+      },
+      {
+        "index": 11,
+        "kind": "full",
+        "read": 0,
+        "solve": 0,
+        "kernels": 82,
+        "sum_ms": 0.84284
+      },
+      {
+        "index": 12,
+        "kind": "linear",
+        "read": 0,
+        "solve": 0,
+        "kernels": 218,
+        "sum_ms": 1.914867
+      },
+      {
+        "index": 13,
+        "kind": "linear",
+        "read": 0,
+        "solve": 0,
+        "kernels": 220,
+        "sum_ms": 2.001258
+      },
+      {
+        "index": 14,
+        "kind": "linear",
+        "read": 0,
+        "solve": 0,
+        "kernels": 220,
+        "sum_ms": 2.004302
+      },
+      {
+        "index": 15,
+        "kind": "full",
+        "read": 0,
+        "solve": 0,
+        "kernels": 82,
+        "sum_ms": 0.826127
+      },
+      {
+        "index": 16,
+        "kind": "linear",
+        "read": 0,
+        "solve": 0,
+        "kernels": 218,
+        "sum_ms": 1.892279
+      },
+      {
+        "index": 17,
+        "kind": "linear",
+        "read": 0,
+        "solve": 0,
+        "kernels": 220,
+        "sum_ms": 1.994762
+      },
+      {
+        "index": 18,
+        "kind": "linear",
+        "read": 1,
+        "solve": 0,
+        "kernels": 241,
+        "sum_ms": 2.354754
+      },
+      {
+        "index": 19,
+        "kind": "full",
+        "read": 1,
+        "solve": 0,
+        "kernels": 127,
+        "sum_ms": 1.215652
+      },
+      {
+        "index": 20,
+        "kind": "linear",
+        "read": 1,
+        "solve": 0,
+        "kernels": 239,
+        "sum_ms": 2.254057
+      },
+      {
+        "index": 21,
+        "kind": "linear",
+        "read": 1,
+        "solve": 0,
+        "kernels": 245,
+        "sum_ms": 2.577768
+      },
+      {
+        "index": 22,
+        "kind": "linear",
+        "read": 1,
+        "solve": 0,
+        "kernels": 239,
+        "sum_ms": 2.263193
+      },
+      {
+        "index": 23,
+        "kind": "full",
+        "read": 1,
+        "solve": 0,
+        "kernels": 127,
+        "sum_ms": 1.220899
+      }
+    ],
+    "post_ms": 0.317432
+  }
+}

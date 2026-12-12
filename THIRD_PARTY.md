@@ -1,0 +1,13 @@
+# Third-party materials
+
+[ACE Music](https://acemusic.ai) · [Model agreement with acceptable use policy](LICENSE-MODEL)
+
+Moeary maintains this independent integration. The Apache-2.0 license in this repository covers the integration code only. Model use and redistribution are governed by the original [ACE Music v1 Flash Community License Agreement](LICENSE-MODEL). The exact model notice appears in [NOTICE](NOTICE).
+
+- [ACE-Music/ACE-Music-V1-Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash/tree/54cc0996633b726a1d01c7cec9e05816ef9b758e), Apache-2.0. The pinned source archive is checked before extracting. The container includes its original source and license. The native service, worker code and official editor originate from this project. We modify the Python worker and Transformers language model to initialize the selected device, pass the model cache and install optional acceleration. We add an internal request key to the native HTTP handler. The HTML response receives a local API link and a stylesheet for the fixed deployment. Modified generated sources are marked. No upstream service is required.
+- The upstream web score renderer includes abcjs under [MIT](third_party/abcjs.LICENSE.md). The upstream audio decoder code carries its [own notice](third_party/audio_decoder_model.LICENSE.txt). Other upstream notices, including the C++ source licenses, stay in the fetched tree.
+- The chunk recurrence in `ace_api/delta.py` adapts [Transformers Qwen3.5](https://github.com/huggingface/transformers/blob/v5.20.2/src/transformers/models/qwen3_5/modeling_qwen3_5.py) under [Apache-2.0](LICENSE). Copyright 2025 The Qwen Team and The HuggingFace Inc. team. All rights reserved. Changes include a paired block inverse and fused right-hand sides. The model authors' notices about Qwen are in Exhibit B of the model agreement.
+- [Pixi](https://github.com/prefix-dev/pixi/tree/v0.86.0) is provided under the [BSD 3-Clause license](third_party/pixi.LICENSE). The build collects license material for Rust and Conda packages in `/opt/ace/licenses`. Installed Python packages retain their distribution metadata. License terms for dependencies remain unchanged.
+- Official model files are separate from both service images. Huawei's CANN, host drivers, the vendor bootstrap image and the NVIDIA runtime libraries are not bundled in the public release. On CUDA, Pixi fetches NVIDIA packages into a local volume at first start. Users must have the right to install and use vendor software. Local CANN import is optional and requires an existing, authorized installation or vendor image.
+
+ACE Music v1 Flash is licensed under the ACE Music v1 Flash Community License Agreement, Copyright © 2026 TimeDomain, Inc. All Rights Reserved.

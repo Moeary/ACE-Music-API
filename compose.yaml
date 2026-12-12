@@ -1,0 +1,81 @@
+name: ace-music-api
+
+x-service: &service
+  ports:
+    - "127.0.0.1:${ACE_PORT:-23765}:23765"
+  user: "${ACE_UID:-10001}:${ACE_GID:-10001}"
+  shm_size: 2g
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 90s
+  healthcheck:
+    test: ["CMD", "python", "-m", "ace_api.health"]
+    interval: 30s
+    timeout: 10s
+    retries: 3
+    start_period: 10m
+
+x-env: &environment
+  ACE_ACCEPT_LICENSE: "${ACE_ACCEPT_LICENSE:-0}"
+  ACE_ACCELERATION: "${ACE_ACCELERATION:-graph}"
+
+services:
+  cuda:
+    <<: *service
+    profiles: [cuda]
+    image: ghcr.io/moeary/ace-music-api:cuda
+    platform: linux/amd64
+    environment: *environment
+    volumes:
+      - "${WEIGHTS_DIR:-./weights}:/weights:ro"
+      - "${DATA_DIR:-./data}:/data"
+      - cuda-runtime:/opt/ace/.pixi
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${CUDA_DEVICE_ID:-0}"]
+              capabilities: [gpu]
+
+  ascend:
+    <<: *service
+    profiles: [ascend]
+    image: ghcr.io/moeary/ace-music-api:ascend
+    platform: linux/arm64
+    environment:
+      <<: *environment
+      CANN_ROOT: "${CANN_ROOT:-/usr/local/Ascend/cann-9.2.1}"
+    group_add: ["${ASCEND_DEVICE_GID:-65534}"]
+    devices:
+      - "/dev/davinci${ASCEND_DEVICE_ID:-UNSET}:/dev/davinci${ASCEND_DEVICE_ID:-UNSET}"
+      - /dev/davinci_manager:/dev/davinci_manager
+      - /dev/devmm_svm:/dev/devmm_svm
+      - /dev/hisi_hdc:/dev/hisi_hdc
+    volumes:
+      - "${WEIGHTS_DIR:-./weights}:/weights:ro"
+      - "${DATA_DIR:-./data}:/data"
+      - "${ASCEND_CANN_PATH:-ace-cann}:/usr/local/Ascend:ro"
+      - /usr/local/Ascend/driver:/usr/local/Ascend/driver:ro
+      - /usr/local/dcmi:/usr/local/dcmi:ro
+      - /etc/ascend_install.info:/etc/ascend_install.info:ro
+
+  cann-init:
+    profiles: [cann-init]
+    image: "${CANN_IMAGE:-quay.io/ascend/vllm-ascend:v0.32.0rc1-a3}"
+    platform: linux/arm64
+    pull_policy: never
+    network_mode: none
+    security_opt: ["no-new-privileges:true"]
+    entrypoint: ["/bin/sh", "/init.sh"]
+    environment:
+      CANN_ROOT: "${CANN_ROOT:-/usr/local/Ascend/cann-9.2.1}"
+    volumes:
+      - ace-cann:/destination
+      - ./scripts/cann-init.sh:/init.sh:ro
+
+volumes:
+  cuda-runtime:
+    name: "${ACE_CUDA_VOLUME:-ace-music-cuda-runtime}"
+  ace-cann:
+    name: "${ACE_CANN_VOLUME:-ace-music-cann}"

@@ -1,0 +1,20 @@
+{
+  "jazz": {
+    "caption": "Instrumental. A mellow acoustic jazz trio, warm piano chords, a walking upright bass, brushed drums, 96 BPM, intimate and clear studio sound.",
+    "duration": 8,
+    "max_duration": 8,
+    "seed": 42,
+    "lyrics": "",
+    "abc": false,
+    "streaming": true
+  },
+  "synth": {
+    "caption": "Instrumental. A lively electronic breakbeat with syncopated bass and a bright arpeggiated synth melody. Clean spacious mix.",
+    "duration": 12,
+    "max_duration": 12,
+    "seed": 105,
+    "lyrics": "",
+    "abc": false,
+    "streaming": true
+  }
+}

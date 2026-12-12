@@ -1,0 +1,20 @@
+/* The official editor owns the panels, language selector and player. */
+#settings-open, #profile-open, #model-controls, #cover-setup, #song-score, #reference, label:has(input[name=concurrency]), #wake-models { display:none!important }
+.top .ace-doc {
+  display:inline-flex; align-items:center; gap:7px; font-size:14px; font-weight:600;
+  border:1px solid #393939; background:#202020; border-radius:20px;
+  color:#fff; padding:5px 14px; white-space:nowrap; text-decoration:none
+}
+.top .ace-doc:hover, .top .ace-doc:focus-visible { background:#333 }
+.top .ace-doc::before {content:""; height:7px; width:7px; border-radius:50%; background:#ffb454}
+.top .ace-doc.ready::before {background:#6de5a2}
+.top .ace-doc.failed::before {background:#ff786e}
+.top .brand { display:inline-flex!important; align-items:center; gap:6px; color:#fff; font-size:15px }
+.top .brand strong { display:inline!important }
+@media(max-width:730px) { .top .brand strong { font-size:16px } .top .ace-doc { white-space:nowrap } }
+@media (max-width:1150px) { .top .outside, .top .star { display:none!important } }
+@media (max-width:730px) {
+  .top .brand .edition, .top .online, .top .brand img, .top #status {display:none!important}
+  .top .brand {font-size:14px}
+  .top .ace-doc {font-size:13px; padding:4px 10px}
+}
