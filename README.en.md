@@ -28,6 +28,8 @@ Set `ACE_WEIGHTS` to change the model folder. The default is `~/models/ACE-Music
 
 ## Containers
 
+The [validation report](docs/validation.md) and [image manifest](docs/images.json) record the tested images. Use the commands below to pin both digests. The Ascend container ran on a 910C. On RTX 6000D we tested native Pixi inference. The CUDA image passed installation and offline initialization on a CPU runner.
+
 Use the ARM64 image for Ascend. It contains the locked CPU PyTorch and torch-npu wheels, Python code, native server and UI. The tested combination used an Ascend 910C, CANN 9.2.1, PyTorch 2.12 and torch-npu 2.12.0.post3. Bring the driver, a compatible licensed CANN tree and the 20 original files. The CUDA x86-64 image installs the locked runtime into a local volume on first use. Both images mount weights read-only at /weights.
 
 From the checkout, after reviewing the license, use the following commands with Docker Compose v2. Point WEIGHTS_DIR at an already downloaded model or follow [the download options](docs/deploy.md). Keep these environment variables in the same shell.
@@ -40,13 +42,13 @@ mkdir -p data
 (umask 077 && set -C && openssl rand -hex 32 > data/api.token)
 ```
 
-On NVIDIA with the NVIDIA Container Toolkit, set `CUDA_DEVICE_ID` and run `docker compose --profile cuda up -d cuda`. On ARM64, use the actual free physical device number and set the CANN tree mount to the **parent** containing `cann-9.2.1/set_env.sh`.
+On NVIDIA with the NVIDIA Container Toolkit, set `CUDA_DEVICE_ID` and run `docker compose -f compose.yaml -f compose.verified.yaml --profile cuda up -d cuda`. On ARM64, use the actual free physical device number and set the CANN tree mount to the **parent** containing `cann-9.2.1/set_env.sh`.
 
 ```bash
 export ASCEND_DEVICE_ID=0
 export ASCEND_DEVICE_GID=$(stat -c %g "/dev/davinci$ASCEND_DEVICE_ID")
 export ASCEND_CANN_PATH=/usr/local/Ascend
-docker compose --profile ascend up -d ascend
+docker compose -f compose.yaml -f compose.verified.yaml --profile ascend up -d ascend
 ```
 
 If CANN is only available inside an authorized local image, omit ASCEND_CANN_PATH and prepare a new external volume using the [local import instructions](docs/deploy.md). The Compose file exposes a single loopback port. Use SSH port forwarding for remote desktops. Avoid multi-user or internet-facing access.

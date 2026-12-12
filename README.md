@@ -1,12 +1,14 @@
 # ACE Music API
 
-[ACE Music](https://acemusic.ai) · [English](README.en.md) · [实测权重](https://huggingface.co/Moear/ACE-Music-V1-Flash-Ascend) · [部署](docs/deploy.md) · [API](docs/api.md) · [实测与复现](benchmarks/README.md)
+[ACE Music](https://acemusic.ai) · [English](README.en.md) · [实测权重](https://huggingface.co/Moear/ACE-Music-V1-Flash-Ascend) · [部署](docs/deploy.md) · [API](docs/api.md) · [实测与复现](benchmarks/README.md) · [镜像与验证](docs/validation.md)
 
 在本地生成 48 kHz 双声道音乐。浏览器使用 [ACE Music v1 Flash 官方工作台](https://github.com/ACE-Music/ACE-Music-V1-Flash)，FastAPI 提供同一个曲库和任务队列。支持中文歌词、纯音乐、ABC 乐谱、流式试听、暂停续写和 FLAC、WAV、MP3 导出。
 
 Moeary 独立维护的社区适配。使用官方 BF16 权重，优化集中在推理运行时。没有改动模型参数。NVIDIA 用户优先选 Linux 原生 Pixi。Ascend 用户优先选 ARM64 镜像，使用宿主机驱动和本地受许可的 CANN。
 
 > 使用权重前请阅读并接受[原模型协议和附件 A](LICENSE-MODEL)。不同意请勿使用。这里提供个人本地部署软件。向他人提供主要用于生成音乐的托管服务或 API，一般需要另行取得书面许可，详见第 4.3 节。
+
+试听用同一份[中文歌词和请求参数](https://huggingface.co/Moear/ACE-Music-V1-Flash-Ascend/blob/main/examples/river36.json)生成的 36 秒《河堤》 · [RTX 6000D](https://huggingface.co/Moear/ACE-Music-V1-Flash-Ascend/resolve/main/examples/river-cuda.flac) · [Ascend 910C](https://huggingface.co/Moear/ACE-Music-V1-Flash-Ascend/resolve/main/examples/river-ascend.flac)
 
 ![官方创作工作台与本地曲库](docs/editor.png)
 
@@ -35,10 +37,12 @@ pixi run --locked serve --accept-license
 ARM64 镜像预装 Pixi 运行环境、PyTorch 2.12.0 和 torch-npu 2.12.0.post3，实测 CANN 9.2.1。CUDA 镜像使用本地卷安装锁定环境。两种镜像都编译好原生引擎，权重从外部目录只读挂载。按[部署文档](docs/deploy.md)准备模型、密钥和设备映射后，任选一个配置启动。
 
 ```bash
-docker compose --profile cuda up -d cuda
+docker compose -f compose.yaml -f compose.verified.yaml --profile cuda up -d cuda
 # 或在 ARM64 Ascend 主机上运行
-docker compose --profile ascend up -d ascend
+docker compose -f compose.yaml -f compose.verified.yaml --profile ascend up -d ascend
 ```
+
+以上命令固定到[公开镜像摘要](docs/images.json)。910C 容器完成 9 次生成验证。6000D 实卡使用原生 Pixi，CUDA 容器另做了无 GPU 环境下的安装和离线重启测试。[验证详情](docs/validation.md)
 
 ## 可以下载的模型
 

@@ -38,4 +38,6 @@ Linux AArch64、Ascend 910C、CANN 9.2.1、PyTorch 2.12.0+cpu、torch-npu 2.12.0
 
 ## 复核
 
+将采集改为预热一轮、记录一轮并正常结束后，[第二份独立采集](kernels-scheduled.json)不再出现退出时仍在记录的提示。两种模式仍各覆盖 24 层，内核时长之和分别为 345.847 和 45.618 ms，间隔合计 9.046 和 62.742 ms。`MatrixTriangularSolve` 的调用次数仍从 36 降至 0。上述单步内核耗时不能代替整首音乐生成耗时。
+
 在能访问 CANN 的运行环境中执行 [profile_dit.py](profile_dit.py)。将两份输出目录中各自的 `kernel_details.csv` 传给 [kernel_report.py](kernel_report.py)。发布的 [kernels.json](kernels.json) 包含原始 CSV 的 SHA-256、每种算子聚合值和 24 层统计。真实音频耗时来自独立的引擎事件，见 [910c.json](910c.json)。

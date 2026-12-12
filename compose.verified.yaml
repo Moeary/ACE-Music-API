@@ -1,0 +1,5 @@
+services:
+  cuda:
+    image: ghcr.io/moeary/ace-music-api@sha256:9dc8e55e019ec9b70da50d9db6e1a0239ad9a176792245d4f1e6bde64175a226
+  ascend:
+    image: ghcr.io/moeary/ace-music-api@sha256:4cff33137c1151e6ee5ca9370e4a75a9357d661426d77570c2deb226f3d76853

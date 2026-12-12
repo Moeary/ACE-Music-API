@@ -1,0 +1,10 @@
+{
+  "backend": "cuda",
+  "acceleration": "graph",
+  "version": "0.1.0",
+  "warmup_s": 53.5,
+  "complete_s": 10.476244372082874,
+  "previous_score_bytes": 577,
+  "sha256": "0107a71c68b3440ebb13dad184a2a9794361b241533514ae84f3fe4e274a6e36",
+  "frames": 384000
+}

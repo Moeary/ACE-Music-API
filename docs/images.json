@@ -1,0 +1,26 @@
+{
+  "project": "Moeary/ACE-Music-API",
+  "verified": "2026-12-12",
+  "image_source_revision": "d722e48ad6d68c7f0df504571f16415f65ee20f1",
+  "build": "https://github.com/Moeary/ACE-Music-API/actions/runs/48959439326",
+  "cuda_install_check": "https://github.com/Moeary/ACE-Music-API/actions/runs/48959773093",
+  "model_repository": "Moear/ACE-Music-V1-Flash-Ascend",
+  "model_card_revision": "f1ffbe723cc77ae1256ba3ed760bd1bdf938bb2e",
+  "model_payload_revision": "479ecaf1b94b4cf2474ffe7bf695d169af53d0f3",
+  "images": [
+    {
+      "backend": "cuda",
+      "platform": "linux/amd64",
+      "ref": "ghcr.io/moeary/ace-music-api@sha256:9dc8e55e019ec9b70da50d9db6e1a0239ad9a176792245d4f1e6bde64175a226",
+      "compressed_layer_bytes": 120834181,
+      "verification": "Anonymous pull, install, offline restart and import on a CPU runner. GPU inference tested with native Pixi on RTX 6000D."
+    },
+    {
+      "backend": "ascend",
+      "platform": "linux/arm64",
+      "ref": "ghcr.io/moeary/ace-music-api@sha256:4cff33137c1151e6ee5ca9370e4a75a9357d661426d77570c2deb226f3d76853",
+      "compressed_layer_bytes": 463151240,
+      "verification": "Anonymous pull and nine inference runs with Docker Compose on Ascend 910C and CANN 9.2.1."
+    }
+  ]
+}

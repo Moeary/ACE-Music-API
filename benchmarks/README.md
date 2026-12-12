@@ -26,8 +26,11 @@
 
 ## 自行核验
 
+另见[公开镜像的九次生成与两台服务的回归记录](../docs/validation.md)。下列脚本只读本地数据。
+
 ```bash
 python benchmarks/summary.py --check
+python benchmarks/verify_release.py
 pixi run --locked test
 ```
 

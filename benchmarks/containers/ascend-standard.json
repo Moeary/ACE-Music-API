@@ -1,0 +1,83 @@
+[
+  {
+    "backend": "ascend",
+    "mode": "standard",
+    "sample": "jazz",
+    "order": 1,
+    "request": {
+      "caption": "Instrumental. A mellow acoustic jazz trio, warm piano chords, a walking upright bass, brushed drums, 96 BPM, intimate and clear studio sound.",
+      "duration": 8,
+      "max_duration": 8,
+      "seed": 42,
+      "lyrics": "",
+      "abc": false,
+      "streaming": true
+    },
+    "warmup_s": 113.8,
+    "first_pcm_s": 26.58619302196894,
+    "complete_s": 26.927557341987267,
+    "download_included_s": 29.22865877399454,
+    "music_tokens": 200,
+    "music_tokens_s": 18.5286492702785,
+    "dit_s": 6.617678436043207,
+    "decoder_s": 0.659551132004708,
+    "seconds": 8.0,
+    "sha256": "40f024acc6438137f4ac68d76f434c410b81ce6ec418618b4d7f413513ba3bd4",
+    "peak": 0.7382659912109375,
+    "rms": 0.12986520445367125
+  },
+  {
+    "backend": "ascend",
+    "mode": "standard",
+    "sample": "synth",
+    "order": 2,
+    "request": {
+      "caption": "Instrumental. A lively electronic breakbeat with syncopated bass and a bright arpeggiated synth melody. Clean spacious mix.",
+      "duration": 12,
+      "max_duration": 12,
+      "seed": 105,
+      "lyrics": "",
+      "abc": false,
+      "streaming": true
+    },
+    "warmup_s": 113.8,
+    "first_pcm_s": 38.42625834303908,
+    "complete_s": 39.10422921698773,
+    "download_included_s": 39.75355027301703,
+    "music_tokens": 300,
+    "music_tokens_s": 18.286719686679458,
+    "dit_s": 9.566251993994229,
+    "decoder_s": 0.990149704972282,
+    "seconds": 12.0,
+    "sha256": "5d009342c5de7b345110153861cd71afcc2edb955060073fdcf2ceb6dc40333c",
+    "peak": 0.6700394153594971,
+    "rms": 0.11565283525469737
+  },
+  {
+    "backend": "ascend",
+    "mode": "standard",
+    "sample": "jazz",
+    "order": 3,
+    "request": {
+      "caption": "Instrumental. A mellow acoustic jazz trio, warm piano chords, a walking upright bass, brushed drums, 96 BPM, intimate and clear studio sound.",
+      "duration": 8,
+      "max_duration": 8,
+      "seed": 42,
+      "lyrics": "",
+      "abc": false,
+      "streaming": true
+    },
+    "warmup_s": 113.8,
+    "first_pcm_s": 26.46329326700652,
+    "complete_s": 26.80557551095262,
+    "download_included_s": 27.421287717006635,
+    "music_tokens": 200,
+    "music_tokens_s": 18.62296096353003,
+    "dit_s": 6.607229392044246,
+    "decoder_s": 0.658334685023874,
+    "seconds": 8.0,
+    "sha256": "40f024acc6438137f4ac68d76f434c410b81ce6ec418618b4d7f413513ba3bd4",
+    "peak": 0.7382659912109375,
+    "rms": 0.12986520445367125
+  }
+]

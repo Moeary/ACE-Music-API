@@ -1,0 +1,10 @@
+{
+  "backend": "ascend",
+  "acceleration": "graph",
+  "version": "0.1.0",
+  "warmup_s": 75.0,
+  "complete_s": 16.53306288801832,
+  "previous_score_bytes": 664,
+  "sha256": "40f024acc6438137f4ac68d76f434c410b81ce6ec418618b4d7f413513ba3bd4",
+  "frames": 384000
+}

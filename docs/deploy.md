@@ -6,6 +6,8 @@
 
 ## 1. 下载模型和生成密钥
 
+为使用[已测镜像](validation.md)，可在以下所有 Compose 操作前执行 `export COMPOSE_FILE=compose.yaml:compose.verified.yaml`。直接使用 `docker run` 时，把示例中的镜像标签替换为[相同平台的完整 ref](images.json)。如需使用后续最新标签，取消该环境变量即可。
+
 在仓库根目录执行。需要 Docker Engine 和 Compose v2。请以有权访问 Docker 的普通账号操作。示例中的 `ACE_UID` 与 `ACE_GID` 需要能读模型、能写作品目录。请在同一个终端内运行所选分支。
 
 ```bash
