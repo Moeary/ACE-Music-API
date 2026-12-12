@@ -14,7 +14,7 @@
 ```bash
 hf download Moear/ACE-Music-V1-Flash-Ascend \
   --revision f1ffbe723cc77ae1256ba3ed760bd1bdf938bb2e \
-  --include 'examples/*' SHA256SUMS --local-dir .qa/preview
+  --include 'examples/*' --include SHA256SUMS --local-dir .qa/preview
 python scripts/pack_examples.py .qa/preview .qa/ACE-Music-examples.zip
 ```
 
