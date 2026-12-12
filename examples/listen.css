@@ -1,0 +1,72 @@
+:root {
+  --ink:#102f33; --quiet:#486366; --sea:#005a60; --line:#c8d6d1; --sun:#ffd98e;
+  font:16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif; color:var(--ink); background:#f8f8f3;
+}
+* {box-sizing:border-box}
+body {max-width:980px; padding:0 36px; margin:auto}
+a {color:var(--sea); text-underline-offset:4px}
+button,input {font:inherit; color:inherit; cursor:pointer}
+:focus-visible {outline:3px solid #ad5900; outline-offset:4px}
+header,footer,.title,.time,.resources,.player {display:flex; align-items:center}
+header {padding:25px 0; gap:22px; border-bottom:1px solid var(--line)}
+header a:first-child {font:bold 23px "Segoe UI",sans-serif; letter-spacing:-1px; text-decoration:none}
+header span,.title span,small,footer {color:var(--quiet);font-size:.88rem}
+.right {margin-left:auto}
+nav,.versions {display:grid; gap:12px; grid-template-columns:repeat(3,1fr)}
+nav {margin:24px 0 32px}
+button {border:0; background:none}
+nav button,.versions button {display:grid; grid-template-columns:auto 1fr; align-items:center; text-align:left; column-gap:14px; padding:13px 18px; font-weight:600; border-radius:12px}
+nav button:hover,.versions button:hover {background:#ecf0e8}
+nav button[aria-pressed=true] {background:#dfeae4}
+i {font-style:normal; font-weight:500; grid-row:span 2; font-variant-numeric:tabular-nums; color:var(--sea)}
+small {font-weight:400}
+.title {justify-content:space-between; flex-wrap:wrap; gap:4px}
+h1 {font:600 clamp(2rem,5vw,3.3rem)/1.2 "Noto Serif CJK SC","STSong","SimSun",serif; letter-spacing:.025em; margin:0}
+#note {color:var(--quiet);margin:10px 0 22px}
+.versions {grid-template-columns:1fr 1fr}
+.versions button {border:1px solid var(--line); font-size:1.06rem}
+.versions button[aria-pressed=true] {border-color:var(--sea); box-shadow:inset 0 0 0 1px var(--sea); background:#e7f2ec}
+.versions i {font-weight:bold; font-size:.95rem; background:#ceddd8; border-radius:50%; width:31px; text-align:center; line-height:31px}
+[aria-pressed=true] i {background:var(--sea); color:white}
+nav [aria-pressed=true] i {background:transparent; color:var(--sea)}
+.player {margin-top:16px; background:#10393d; border-radius:14px; padding:28px; color:white; gap:26px}
+#play {background:var(--sun); width:62px; height:62px; border-radius:50%; flex-shrink:0; display:grid; place-items:center; margin-bottom:16px}
+#play svg {fill:var(--ink); width:30px; height:30px}
+#play:hover {background:#ffe8bc}
+.scrub {flex:1; min-width:0; position:relative}
+#wave {width:100%; height:84px; display:flex; align-items:center; justify-content:space-between}
+#wave b {display:block; width:.42%; border-radius:3px; background:#78a6a0; pointer-events:none}
+#wave b.lit {background:var(--sun)}
+#seek {position:absolute; margin:0; inset:0; width:100%; height:84px; opacity:0}
+.scrub:focus-within {outline:2px solid var(--sun); outline-offset:6px}
+.time {font:13px/1.5 ui-monospace,Consolas,monospace; justify-content:space-between; margin-top:4px; color:#e5f4ee}
+.resources {gap:20px; flex-wrap:wrap; margin:14px 0 26px; font-size:.93rem}
+.resources strong {margin-right:auto}
+aside {border-top:1px solid var(--line); padding:22px 0 28px; display:grid; grid-template-columns:1fr 1fr; gap:20px}
+aside p {margin:0; white-space:pre-line; line-height:1.9}
+aside strong {display:block; font-size:.82rem; margin-bottom:8px; letter-spacing:.06em; color:var(--sea)}
+footer {border-top:1px solid var(--line); gap:10px; padding:18px 0 30px; flex-wrap:wrap}
+#error {color:#9e2e00}
+#note, aside p {text-wrap:pretty}
+@media(max-width:670px) {
+  body {padding:0 18px}
+  header {gap:10px; padding:16px 0}
+  header span,.title span,.right,small,footer {font-size:.76rem}
+  header a:first-child {font-size:19px}
+  nav {display:flex; margin:14px 0 24px; gap:4px}
+  nav button {display:block; flex:auto; text-align:center; padding:10px 0; font-size:.94rem}
+  nav i,nav small {display:none}
+  .versions {gap:8px}
+  .versions button {display:block; padding:12px 9px; font-size:.9rem; text-align:center}
+  .versions i,.versions small {display:block; margin:0 auto 3px}
+  .player {padding:14px; gap:14px}
+  #play {width:46px; height:46px}
+  .resources {gap:12px}
+  .resources strong {width:100%}
+  aside {grid-template-columns:1fr; padding-top:16px}
+}
+@media(max-width:359px) {
+  .versions button {padding-inline:3px; font-size:.8rem}
+  .versions small {font-size:.72rem}
+  footer {font-size:.74rem; column-gap:6px}
+}

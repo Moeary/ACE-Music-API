@@ -6,6 +6,8 @@ Generate 48 kHz stereo songs locally with the [upstream editor](https://github.c
 
 Read and accept the [model agreement and acceptable use policy](LICENSE-MODEL) before downloading or using the files. If you disagree, do not download or use them. This project targets personal use on a loopback port. Section 4.3 generally requires separate written authorization for hosted services whose main purpose is music generation for third parties, including APIs. See the agreement for its exceptions. Section 4.2 defines annual revenue including affiliates and certain client deployments. The threshold is USD 500,000 with a 30-day notice requirement and a 90-day transition for existing uses. Bind downstream users to the obligations in Section 5 and Exhibit A.
 
+Try the [offline listening bundle](https://github.com/Moeary/ACE-Music-API/releases/download/v0.1.0/ACE-Music-examples.zip). Extract it, open `index.html` and press A or B to switch between takes at the same position. Six FLAC files, two ABC scores and the input JSON files are included. [Example details](examples/README.md)
+
 ## NVIDIA on Linux x86-64
 
 The tested machine used an RTX 6000D with a CUDA 12.8 compatible driver. Install Git, curl, a C/C++ build toolchain, pkg-config and CA certificates. Rust and Python are managed by Pixi.

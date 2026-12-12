@@ -10,6 +10,8 @@ Moeary 独立维护的社区适配。使用官方 BF16 权重，优化集中在�
 
 试听用同一份[中文歌词和请求参数](https://huggingface.co/Moear/ACE-Music-V1-Flash-Ascend/blob/main/examples/river36.json)生成的 36 秒《河堤》 · [RTX 6000D](https://huggingface.co/Moear/ACE-Music-V1-Flash-Ascend/resolve/main/examples/river-cuda.flac) · [Ascend 910C](https://huggingface.co/Moear/ACE-Music-V1-Flash-Ascend/resolve/main/examples/river-ascend.flac)
 
+[离线试听包](https://github.com/Moeary/ACE-Music-API/releases/download/v0.1.0/ACE-Music-examples.zip)含六段 FLAC 和两个版本的 ABC 乐谱。解压后打开 `index.html`，按 A、B 可在同一时间位置切换 910C 的图回放与快速档。[曲目与打包方法](examples/README.md)
+
 ![官方创作工作台与本地曲库](docs/editor.png)
 
 ## NVIDIA 快速启动

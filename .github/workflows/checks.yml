@@ -34,7 +34,7 @@ jobs:
           python -m ace_api.prepare --source-only
           python benchmarks/summary.py --check
           python benchmarks/verify_release.py
-          for f in ace_api/web/*.js; do node --check "$f"; done
+          for f in ace_api/web/*.js examples/*.js; do node --check "$f"; done
           for script in scripts/*.sh; do bash -n "$script"; done
       - name: Validate both deployment profiles
         env:
